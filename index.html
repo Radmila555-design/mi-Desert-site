@@ -1,0 +1,550 @@
+--- START OF FILE index.html ---
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сладкая радость - Кондитерская</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #6D4C41;
+            background-color: #FFF9F0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #F8E9E9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+            display: flex; /* Делаем flex-контейнером */
+            justify-content: space-between; /* Распределяем элементы по краям */
+            align-items: center; /* Выравниваем по центру по вертикали */
+        }
+
+        .navbar-brand {
+            margin-left: 2rem; /* Отступ слева */
+        }
+
+        .navbar-brand img {
+            height: 40px; /* Фиксированная высота для лаконичности */
+            width: auto;
+            vertical-align: middle;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-grow: 1; /* Позволяет ul занимать доступное пространство */
+            margin-right: 2rem; /* Отступ справа для меню */
+        }
+
+        nav ul li:last-child {
+            margin-right: 0; /* Убираем отступ у последнего элемента меню, если это мешает */
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6D4C41;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #AF8B7E; /* Изменен цвет при наведении для лучшего контраста */
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            margin-bottom: 1rem;
+        }
+
+        .logo img {
+            width: 200px;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero button {
+            background-color: #F8E9E9;
+            color: #6D4C41;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #hero button:hover {
+            background-color: #FFF9F0;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #about {
+            background-color: #F8E9E9;
+            text-align: center;
+        }
+
+        #about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #6D4C41;
+        }
+
+        #about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Desserts */
+        #desserts h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #6D4C41;
+        }
+
+        .desserts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .dessert-card {
+            background-color: #FFF9F0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dessert-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .dessert-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .dessert-card h3 {
+            color: #6D4C41;
+            margin-bottom: 0.5rem;
+        }
+
+        .dessert-card p {
+            margin-bottom: 1rem;
+            color: #6D4C41;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #6D4C41;
+        }
+
+        /* Contacts */
+        #contacts {
+            background-color: #F8E9E9;
+            text-align: center;
+        }
+
+        #contacts h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #6D4C41;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            background: #FFF9F0;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        #map {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* Order Form Styles */
+        #order {
+            text-align: center; /* Центрируем заголовок и описание */
+        }
+
+        #order h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #6D4C41;
+        }
+
+        #order p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #order-form {
+            background-color: #F8E9E9;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 600px; /* Ограничиваем ширину формы */
+            margin: 3rem auto; /* Центрируем форму на странице */
+            text-align: left; /* Выравниваем текст внутри формы по левому краю */
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #6D4C41;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group input[type="email"],
+        .form-group input[type="number"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #D7CCC8;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #6D4C41;
+            background-color: #FFF;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #AF8B7E;
+            box-shadow: 0 0 0 3px rgba(175, 139, 126, 0.2);
+        }
+
+        .desserts-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background-color: #FFFFFF;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #D7CCC8;
+        }
+
+        .dessert-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .dessert-option input[type="checkbox"] {
+            margin-right: 0.8rem;
+            accent-color: #AF8B7E; /* Цвет чекбокса */
+            width: 18px;
+            height: 18px;
+        }
+
+        .dessert-option label {
+            margin-bottom: 0; /* Убираем нижний отступ у меток чекбоксов */
+            font-weight: normal;
+        }
+
+        .submit-btn {
+            background-color: #AF8B7E;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: block; /* Делаем кнопку блочным элементом */
+            margin: 2rem auto 0 auto; /* Центрируем кнопку */
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #9C7A6D;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column; /* На маленьких экранах лого и меню друг под другом */
+                padding: 0.8rem 0;
+            }
+
+            .navbar-brand {
+                margin: 0 auto 0.8rem auto; /* Центрируем лого и добавляем отступ снизу */
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+                margin-right: 0; /* Убираем правый отступ */
+            }
+
+            .logo img {
+                width: 150px;
+            }
+
+            #hero h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .desserts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            #order-form {
+                padding: 1.5rem;
+                margin: 2rem auto;
+            }
+
+            .submit-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Scroll Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#hero" class="navbar-brand">
+            <!-- Здесь будет ваш лаконичный логотип -->
+            <img src="pudding_1689894.png" alt="Сладкая радость логотип">
+        </a>
+        <ul>
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#desserts">Наши десерты</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+            <li><a href="#order">Заказ</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <h1>Сладкие моменты каждый день!</h1>
+        <button onclick="document.getElementById('desserts').scrollIntoView({behavior: 'smooth'})">Посмотреть меню</button>
+    </section>
+
+    <section id="about">
+        <h2>О нас</h2>
+        <p>В кондитерской «Сладкая радость» мы верим, что каждый десерт — это маленькое произведение искусства. Мы используем только натуральные ингредиенты от проверенных поставщиков, создаем все вручную с любовью и заботой. Наша философия проста: сладость должна приносить радость и вдохновлять на новые моменты счастья.</p>
+    </section>
+
+    <section id="desserts">
+        <h2>Наши десерты</h2>
+        <div class="desserts-grid">
+            <div class="dessert-card">
+                <img src="charles-chen-4FrbEee3nU0-unsplash.jpg" alt="Тирамису">
+                <h3>Тирамису</h3>
+                <p>Классический итальянский десерт с нежным кремом из маскарпоне, пропитанными кофе савоярди и легким ароматом какао. Идеальный баланс сладости и горечи.</p>
+                <div class="price">350 руб./кусок</div>
+            </div>
+            <div class="dessert-card">
+                <img src="willy-wong-3QtAbe70FLQ-unsplash.jpg" alt="Клубничный чизкейк">
+                <h3>Клубничный чизкейк</h3>
+                <p>Нежный сырный чизкейк на песочном тесте с ярким клубничным топпингом из свежих ягод. Свежий и легкий десерт для летних дней.</p>
+                <div class="price">400 руб./кусок</div>
+            </div>
+            <div class="dessert-card">
+                <img src="mia-cambriello-o3TP2wb0aTc-unsplash.jpg" alt="Капкейки 'Радуга'">
+                <h3>Капкейки 'Радуга'</h3>
+                <p>Яркие капкейки с радужным бисквитом и кремом на выбор. Идеальны для праздников и детских вечеринок, полны цвета и вкуса.</p>
+                <div class="price">250 руб./шт</div>
+            </div>
+            <div class="dessert-card">
+                <img src="shivansh-sethi-dKT6Q7q2UKs-unsplash.jpg" alt="Шоколадный брауни">
+                <h3>Шоколадный брауни</h3>
+                <p>Густой и влажный брауни с кусочками темного шоколада и орехами. Классика для любителей насыщенного шоколадного вкуса.</p>
+                <div class="price">300 руб./кусок</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2>Контакты</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Адрес</h3>
+                <p>ул. Сладкая, д. 1</p>
+            </div>
+            <div class="contact-item">
+                <h3>Телефон</h3>
+                <p>+7 (495) 123-45-67</p>
+            </div>
+            <div class="contact-item">
+                <h3>Часы работы</h3>
+                <p>Пн-Вс: 9:00 - 21:00</p>
+            </div>
+        </div>
+        <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.283748934!2d37.6173!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQ1JzIxLjAiTiAzN8KwMzcnMDIuMiJF!5e0!3m2!1sru!2sru!4v1630000000000" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <section id="order">
+        <h2>Заказать десерты</h2>
+        <p>Заполните форму ниже, чтобы оформить заказ на наши десерты. Мы свяжемся с вами в ближайшее время.</p>
+        <form id="order-form" action="mailto:info@sweetjoy.ru?subject=Заказ%20десертов" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="Имя" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="Телефон" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="Email">
+            </div>
+            <div class="form-group">
+                <label>Выберите десерты *</label>
+                <div class="desserts-selection">
+                    <div class="dessert-option">
+                        <input type="checkbox" id="tiramisu" name="Десерт" value="Тирамису">
+                        <label for="tiramisu">Тирамису (350 руб./кусок)</label>
+                    </div>
+                    <div class="dessert-option">
+                        <input type="checkbox" id="cheesecake" name="Десерт" value="Клубничный чизкейк">
+                        <label for="cheesecake">Клубничный чизкейк (400 руб./кусок)</label>
+                    </div>
+                    <div class="dessert-option">
+                        <input type="checkbox" id="cupcakes" name="Десерт" value="Капкейки 'Радуга'">
+                        <label for="cupcakes">Капкейки 'Радуга' (250 руб./шт)</label>
+                    </div>
+                    <div class="dessert-option">
+                        <input type="checkbox" id="brownie" name="Десерт" value="Шоколадный брауни">
+                        <label for="brownie">Шоколадный брауни (300 руб./кусок)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Количество *</label>
+                <input type="number" id="quantity" name="Количество" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="comments">Дополнительные пожелания</label>
+                <textarea id="comments" name="Пожелания" rows="4" placeholder="Укажите здесь любые дополнительные пожелания к заказу"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Отправить заказ</button>
+        </form>
+    </section>
+
+    <script>
+        // Плавное появление секций при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
